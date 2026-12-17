@@ -1,7 +1,7 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, UploadFile
 
-from app.api.dependencies import Chat, Loans
-from app.api.schemas import BookOut, ChatIn, ChatOut, LoanIn, LoanOut
+from app.api.dependencies import Chat, Documents, Loans
+from app.api.schemas import BookOut, ChatIn, ChatOut, DocumentOut, LoanIn, LoanOut
 
 router = APIRouter()
 
@@ -29,3 +29,9 @@ def confirm_loan(loan_id: str, loans: Loans):
 @router.post("/chat", response_model=ChatOut)
 def chat(body: ChatIn, service: Chat):
     return {"answer": service.answer(body.question)}
+
+
+@router.post("/documents", response_model=DocumentOut, status_code=201)
+def upload(file: UploadFile, documents: Documents):
+    data = file.file.read(documents.max_bytes + 1)  # never read more than the limit
+    return documents.ingest(file.filename or "file", data)

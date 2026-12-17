@@ -33,3 +33,9 @@ class ChatIn(Request):
 
 class ChatOut(BaseModel):
     answer: str
+
+
+class DocumentOut(BaseModel):
+    id: str
+    filename: str
+    chunks: int
