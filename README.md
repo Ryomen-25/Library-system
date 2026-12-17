@@ -12,7 +12,3 @@ uv run library serve      # API docs: http://127.0.0.1:8000/docs
 uv run pytest
 ```
 
-Layers (in `src/library/`): `interfaces` (CLI, HTTP API), `core` (settings, wiring, errors, logging),
-`ingestion` (upload, chunking, SQLite registry), `answers` (retrieval, prompt, LLM).
-
-The API has no authentication: keep it local until you add it.
