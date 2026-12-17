@@ -1,0 +1,5 @@
+[
+ {"id": "B1", "title": "Clean Code", "author": "Robert C. Martin", "copies": 2},
+ {"id": "B2", "title": "The Pragmatic Programmer", "author": "Hunt and Thomas", "copies": 1},
+ {"id": "B3", "title": "Designing Data-Intensive Applications", "author": "Martin Kleppmann", "copies": 1}
+]

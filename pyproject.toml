@@ -1,0 +1,14 @@
+[project]
+name = "library-assistant"
+version = "0.4.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi[standard]", "openai", "pydantic-settings", "structlog", "pymupdf"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
