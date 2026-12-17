@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+data/uploads/
+data/chunks/
+.pytest_cache/
